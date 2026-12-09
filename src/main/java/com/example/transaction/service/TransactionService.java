@@ -3,6 +3,7 @@ package com.example.transaction.service;
 
 import java.util.List;
 
+
 import org.springframework.stereotype.Service;
 
 import com.example.transaction.entity.Transection;
@@ -24,4 +25,11 @@ public class TransactionService {
     public List<Transection> getAllTransactions() {
         return transactionRepository.findAll();
     }
+    
+    public void deletetransection(long id){
+    
+    	 transactionRepository.deleteById(id);
+    }
+    
+    
 }

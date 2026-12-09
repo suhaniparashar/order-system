@@ -1,6 +1,10 @@
 package com.example.transaction;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,14 +20,27 @@ public class TransactionController {
     public TransactionController(TransactionService transectionServie) {
         this.transactionService = transectionServie;
     }
+    
+    @PostMapping("/transection")
+    public Transection createTransection(@RequestBody Transection transection)
+    {
+     return transactionService.createTransaction(transection);
+    }
+    @GetMapping("/transection")
+     public List<Transection>getAllTransection(){
+    	return transactionService.getAllTransactions();
+    }
+    @DeleteMapping("/transection/{id}")
+    public String deletetransection(@PathVariable Long id)
+    {
+    	transactionService.deletetransection(id);
+    	return "transection delte secessfully";
+    }
 
     @GetMapping("/hello")
     public String sayhello() {
         return "transaction service is working";
         
-        @postmapping("/transactions")
-        public Transection createtransection(@RequestBody Transection transaction) {
-            return transactionService.createTransaction(transaction);
+        
         }
     }
-}
