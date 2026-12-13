@@ -30,6 +30,17 @@ public class TransactionService {
     
     	 transactionRepository.deleteById(id);
     }
+    public Transection updateTransection(long id,Transection newTransection)
+    {
+    	Transection existingTransection = transactionRepository.findById(id)
+    			  .orElseThrow(() ->new RuntimeException( "transection is not found"));
+    		existingTransection.setAmount(newTransection.getAmount());
+    		existingTransection.setType(newTransection.getType());
+    		existingTransection.setDescription(newTransection.getDescription());
+    		existingTransection.setDate(newTransection.getDate());
+    		
+    		return transactionRepository.save(existingTransection);
+    }
     
     
 }
